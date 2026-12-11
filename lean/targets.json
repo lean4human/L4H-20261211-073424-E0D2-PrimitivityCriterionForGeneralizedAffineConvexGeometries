@@ -24,6 +24,30 @@
           "value": "该判据从每对点出发递推蕴含规则以判定原始性。若递推所得集合小于整个基集，该集合就给出一个真可收缩子集。"
         }
       },
+      "review": {
+        "boundary_cases": "The auxiliary set may be empty. A zero-dimensional admissible geometry has a single ground point. Fewer than three ground points cannot admit a nontrivial resolution, and distinct seeds in a two-point ground set exhaust it.",
+        "correspondence": {
+          "conclusion": "The generalized affine convex geometry is primitive exactly when the least set closed under the three implications from every pair of distinct ground points equals the ground set.",
+          "correspondence": "The Lean closed-set predicate implements the paper’s family of closed sets. The shrinkability predicate implements the paper’s two closed-set tests. The three rule conjuncts and the intersection comprehension express the manuscript’s proposed criterion in both directions.",
+          "definitions": "The source specifies the family of closed sets using the real convex hull with a fixed auxiliary set. Its definition of primitivity and theorem on shrinkable sets identify the absence of a nontrivial fiber. The frozen text adds the precise minimal-support and least-rule-closure definitions.",
+          "hypotheses": "The two point sets are finite in one real coordinate space. The ground set is nonempty and disjoint from the real convex hull of the auxiliary set. The dimension is an arbitrary natural number and the auxiliary set may be empty.",
+          "reviewer": "site-review--To-i8E4VhLHXwnrXIFXmnd5RJIw_87wddi3zeligZk",
+          "scope": "The target covers the full domain of the second question in item seven. Problem Four dot Eight is the empty auxiliary set specialization. The first question in item seven tests an individual subset for shrinkability.",
+          "source_statement": "The four authors of Resolutions of Convex Geometries ask in Section Six, item seven, second question, on printed page twenty-eight of the first arXiv version, for a characterization of the pairs defining a primitive generalized affine convex geometry."
+        },
+        "dependencies": "The mathematical references are the representation in Section Six, item seven, and the resolution definition, closure lemma, and shrinkable-set theorem in Section Three. The target imports Mathlib and has no Trureturing proof dependency.",
+        "domains": "The points are real coordinate tuples in a common dimension. Ground subsets include candidate fibers, supports, and closure candidates. The two seeds are distinct ground points.",
+        "evidence": {
+          "audit_sha256": "b963ed184929ce5a8650a16dae1a4f6b582d129631bc999857a898851380f83d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6651c01824e7bb2234cccfa401ad9e6c995f384caf82d5f71fb18ff230b3817"
+        },
+        "nonvacuity": "Three collinear ground points at zero, one, and two give both outcomes by changing the auxiliary set. The empty auxiliary set gives a primitive geometry. Using minus one as the sole auxiliary point makes the first two ground points shrinkable.",
+        "preparer": "site-publication-d84f2525d321a63615701ce44832fcd791c99aa2",
+        "reviewer": "site-review--To-i8E4VhLHXwnrXIFXmnd5RJIw_87wddi3zeligZk",
+        "source_sha256": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5",
+        "target_digest": "8fcef399554812c4120bdf51a9922c22ba1d3caeae33bbee74afced882d4eec7"
+      },
       "source": {
         "authors": [
           "Domenico Cantone",
@@ -37,7 +61,7 @@
         "revision": "d84f2525d321a63615701ce44832fcd791c99aa2",
         "sha256": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fcef399554812c4120bdf51a9922c22ba1d3caeae33bbee74afced882d4eec7"
     }
   }

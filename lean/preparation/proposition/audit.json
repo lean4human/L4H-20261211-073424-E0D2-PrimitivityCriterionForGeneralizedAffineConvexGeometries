@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nonnegative dimension may be zero, and the auxiliary set may be empty. At dimension zero an admissible ground set is a singleton.",
+      "clause": "ambient-data",
+      "conclusion": "The resulting theorem applies to every pair of sets satisfying those premises in the same dimension.",
+      "definitions": "Real tuples indexed by the finite dimension model the coordinates of the real affine space in the source.",
+      "dependencies": "The ambient tuple space, the set predicates, and the real convex hull are expressed using Mathlib.",
+      "hypotheses": "The four premises impose finiteness of both sets, nonemptiness of the ground set, and disjointness from the real convex hull of the auxiliary set.",
+      "nonvacuity": "A single real point with an empty auxiliary set satisfies all premises. Positive dimension also allows nonempty auxiliary sets.",
+      "quantifiers": "The outer quantifiers range over every natural dimension and both sets in the same real coordinate space.",
+      "scope_and_credit": "These are the hypotheses of Section Six, item seven, in the first arXiv version. The source acknowledges Kashiwabara, Nakamura, and Okamoto for the representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the empty set and the ground set are closed. With an empty auxiliary set the formula is ordinary affine closedness.",
+      "clause": "closed-set-family",
+      "conclusion": "The fixed points of this formula are exactly the family of closed sets in the published question.",
+      "definitions": "A set is closed exactly when intersecting the real convex hull of it together with the auxiliary set with the ground set returns that same set.",
+      "dependencies": "The real convex hull provides the closure formula, and Section Six, item seven identifies the resulting family as a convex geometry.",
+      "hypotheses": "The ambient disjointness axiom makes the empty set closed. Equality to a subset of the ground set enforces the displayed ground-set restriction.",
+      "nonvacuity": "A permitted nonempty auxiliary set can change whether a singleton is closed, so the auxiliary hull cannot be omitted.",
+      "quantifiers": "Closedness is a predicate on all subsets of the ambient real coordinate space.",
+      "scope_and_credit": "This clause translates the representation in Section Six, item seven, with credit for that construction going to Kashiwabara, Nakamura, and Okamoto.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set, singletons, and the full ground set are excluded as candidate fibers. A proper subset of at least two points leaves a second base label.",
+      "clause": "resolution-and-primitivity",
+      "conclusion": "The first test states that deleting the candidate leaves a closed set when it is incompletely present. The second states that the indicated replacement of fiber parts leaves a closed set.",
+      "definitions": "The source defines resolutions by base coherence, fiber coherence, and inclusion of whole fibers over nonextreme projected points. The theorem on shrinkable sets replaces that existential resolution language.",
+      "dependencies": "Definitions Three dot One, Three dot Six, and Three dot Seven and Theorem Three dot Eight justify the exact reduction from resolution-based primitivity to absence of a shrinkable set.",
+      "hypotheses": "A candidate fiber is a proper subset of the ground set and contains two distinct points. The deletion test requires incomplete intersection and the splicing test requires a nonempty intersection and closed deletion.",
+      "nonvacuity": "For the three real points zero, one, and two with auxiliary point minus one, the first two ground points form a proper two-point fiber satisfying both tests.",
+      "quantifiers": "The negated existential later in the target ranges over all subsets. The first test quantifies one closed set and the second quantifies two closed sets.",
+      "scope_and_credit": "The two closed-set tests are the paper authors’ theorem in Section Three. The new contribution uses that theorem to express the source notion of primitivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set cannot support a ground point by disjointness. A singleton can support another ground point when the auxiliary set is nonempty.",
+      "clause": "minimal-support",
+      "conclusion": "The resulting predicate is exactly inclusion minimality relative to the fixed auxiliary set.",
+      "definitions": "A support is a subset of ground points other than the root whose union with the same auxiliary set has the root in its real convex hull.",
+      "dependencies": "Finiteness of the ground set gives inclusion-minimal supports for newly captured roots. All hull tests use the real convex hull from the source construction.",
+      "hypotheses": "Lean enforces root membership and the support restriction before requiring hull membership and exclusion for each strict subset.",
+      "nonvacuity": "On the real line with auxiliary point minus one and ground points zero, one, and two, the singleton containing two minimally supports one.",
+      "quantifiers": "A root ranges over ground points, and the minimality test covers every strict subset of its support.",
+      "scope_and_credit": "The minimal-support predicate belongs to the chosen coordinate characterization of the paper’s second question in item seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two selected support members can coincide. That instance repeats the premise and imposes no extra restriction.",
+      "clause": "rule-one",
+      "conclusion": "The second selected support point must belong to the candidate set. The universal choice therefore includes the entire support when the premises occur.",
+      "definitions": "Membership of the root and the selected support point in the candidate set constitutes the pair premise.",
+      "dependencies": "The first rule uses the support predicate and the root-in-fiber cases of the closure formula in Lemma Three dot Five for its mathematical interpretation.",
+      "hypotheses": "Both selected points belong to the same support of a root in the ground set. The root and the selected premise point lie in the candidate set.",
+      "nonvacuity": "For the three collinear points zero, one, and two with empty auxiliary set, root one and support point zero force point two.",
+      "quantifiers": "For every supported root and every choice of two members of the support, the first conjunct supplies the corresponding implication.",
+      "scope_and_credit": "This is the first rule of the proposed coordinate criterion. The source supplies the underlying resolution closure formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second premise point cannot equal the root or belong to its support, since all those points lie in the indicated hull.",
+      "clause": "rule-two",
+      "conclusion": "Each support point must lie in the candidate containing those two premise points.",
+      "definitions": "The hull used to pick the second premise is the real convex hull of the unchanged support together with the fixed auxiliary set.",
+      "dependencies": "The support predicate and the ground-set bound on candidates supply the domain checks. The whole-fiber part of Lemma Three dot Five underlies this rule.",
+      "hypotheses": "The candidate contains both the root and the second premise point, which must be outside the hull. Tested candidates are subsets of the ground set in the pair hull.",
+      "nonvacuity": "With ground points zero through three and auxiliary point minus one, root one and outside point three force its support point two.",
+      "quantifiers": "The rule is evaluated for all supported roots, all ground points outside the indicated convex hull, and all support members.",
+      "scope_and_credit": "The outside-hull rule belongs to the frozen coordinate characterization and retains the auxiliary set from Section Six, item seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Replacing a point by itself preserves the support and activates no rule. Replacing it by another already present support point gives a strict subset.",
+      "clause": "rule-three",
+      "conclusion": "A failed replacement imposes inclusion of the root in any candidate containing the two premise points.",
+      "definitions": "The replacement hull deletes the selected member, inserts the replacement point, and adjoins the original auxiliary set before taking the real convex hull.",
+      "dependencies": "Minimal support and the fixed auxiliary set are used in the Lean hull test. The singleton fibers in the reverse construction of Theorem Three dot Eight explain the projection-preserving replacement.",
+      "hypotheses": "The two premise points must be in the candidate and the root must lie outside the replacement hull. The candidate bound supplies ground membership.",
+      "nonvacuity": "With auxiliary point minus one, root one, and support consisting of two, replacing two by zero loses the root and gives a genuine rule.",
+      "quantifiers": "The rule ranges over every supported root, every selected support member, and every replacement point in the ground set.",
+      "scope_and_credit": "The third rule is part of the proposed characterization. The paper proves the underlying closure formula and shrinkable-set bridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a two-point ground set, the distinct seeds already exhaust the ground set. A singleton has no distinct pair to check.",
+      "clause": "least-pair-hull",
+      "conclusion": "The intersection contains both seeds and obeys every rule, so the formula defines the least eligible subset with respect to inclusion.",
+      "definitions": "The quantified membership definition is the intersection of all eligible supersets of the seed pair.",
+      "dependencies": "The ground set supplies an eligible set and each universally quantified implication is preserved by intersections.",
+      "hypotheses": "The conclusion calls this function only with ground seeds. The full ground set satisfies the three rules because each rule conclusion is a ground point.",
+      "nonvacuity": "A ground set of three affinely independent points with empty auxiliary set has no supports, so every distinct seed pair gives a proper rule hull.",
+      "quantifiers": "The comprehension asks for membership in every subset of the ground set that contains both seeds and respects all rules.",
+      "scope_and_credit": "This least rule hull is the chosen coordinate construction for the second question in item seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the seed check is vacuous and no nontrivial fiber exists. For two points every distinct pair spans the ground set and no proper two-point fiber exists.",
+      "clause": "primitivity-equivalence",
+      "conclusion": "The statement is an equivalence. A proper rule hull from distinct seeds gives a nontrivial candidate fiber, and any such fiber contains distinct seeds whose hull remains proper.",
+      "definitions": "Primitivity is the absence of a shrinkable subset, and the equality on the right is equality of the least rule hull with the entire ground set.",
+      "dependencies": "Theorem Three dot Eight identifies the fiber predicate. Matching the three rules to that predicate for proper subsets with at least two points is the substantive proof obligation of this target.",
+      "hypotheses": "All ambient finiteness, nonemptiness, and disjointness assumptions remain in force. The right side tests only distinct ground points.",
+      "nonvacuity": "For ground points zero, one, and two on the real line the empty auxiliary set gives a primitive geometry, while auxiliary point minus one gives a proper shrinkable subset.",
+      "quantifiers": "For every admissible ambient pair, the right side quantifies both seeds over the ground set with the distinctness antecedent.",
+      "scope_and_credit": "This gives a precise coordinate criterion for the complete second question in item seven. The first question asks for shrinkability of a designated subset and is separately registered.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6651c01824e7bb2234cccfa401ad9e6c995f384caf82d5f71fb18ff230b3817",
+  "repository": "lean4human/L4H-20261211-073424-E0D2-PrimitivityCriterionForGeneralizedAffineConvexGeometries",
+  "reviewer_operation": "site-review--To-i8E4VhLHXwnrXIFXmnd5RJIw_87wddi3zeligZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version asks for a characterization of all pairs in Section Six, item seven, second question. The hypotheses preserve both finite sets, the common real dimension, the nonempty ground set, and disjointness from the auxiliary convex hull. The closed-set and primitivity definitions retain the resolution semantics through the paper’s shrinkable-set equivalence. The proposed rule closure gives a specific full-domain criterion in both directions. The paper poses the question and supplies the general shrinkability theorem. The frozen criterion specifies the additional coordinate test.",
+  "source_digest": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5",
+  "target_id": "proposition"
+}
