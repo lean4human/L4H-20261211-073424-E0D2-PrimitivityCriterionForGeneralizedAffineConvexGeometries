@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073424-E0D2-PrimitivityCriterionForGeneralizedAffineConvexGeometries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each \\(r\\in P\\), call \\(C\\) a minimal support of \\(r\\) relative to \\(Q\\) if \\(C\\subseteq P\\setminus\\{r\\}\\), \\(r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\), and \\(r\\notin\\operatorname{conv}_{\\mathbb R}(D\\cup Q)\\) for every proper subset \\(D\\subsetneq C\\).\n\nUse the following implications for every \\(r\\) and every such \\(C\\). A set \\(S\\subseteq P\\) satisfies \\(\\{u,v\\}\\Longrightarrow w\\) if containing both \\(u\\) and \\(v\\) forces it to contain \\(w\\).\n\n1. For every \\(s,c\\in C\\), use \\(\\{r,s\\}\\Longrightarrow c\\).\n2. For every \\(t\\in P\\setminus\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\) and every \\(c\\in C\\), use \\(\\{r,t\\}\\Longrightarrow c\\).\n3. For every \\(s\\in C\\) and \\(t\\in P\\) with \\(r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q)\\), use \\(\\{s,t\\}\\Longrightarrow r\\).\n\nWrite \\(H(a,b)\\) for the least subset of \\(P\\) containing \\(a,b\\) that satisfies all these implications. Prove that the generalized affine convex geometry \\((P,\\mathcal L)\\) is primitive if and only if\n\\[\n\\forall a,b\\in P,\\qquad a\\ne b\\ \\Longrightarrow\\ H(a,b)=P.\n\\]",
+          "title": "Primitivity in Generalized Affine Convex Geometries",
+          "value": "The criterion tests primitivity by propagating implications from pairs of points. It also finds a proper shrinkable subset when propagation stops short of the full ground set."
+        },
+        "zh": {
+          "statement": "对每个 \\(r\\in P\\)，若 \\(C\\subseteq P\\setminus\\{r\\}\\)、\\(r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\)，且对每个真子集 \\(D\\subsetneq C\\) 都有 \\(r\\notin\\operatorname{conv}_{\\mathbb R}(D\\cup Q)\\)，则称 \\(C\\) 为 \\(r\\) 相对于 \\(Q\\) 的一个极小支撑集。\n\n对每个 \\(r\\) 及其每个这样的 \\(C\\)，加入以下蕴含规则。若 \\(S\\subseteq P\\) 只要同时含有 \\(u,v\\) 就必含 \\(w\\)，则称 \\(S\\) 满足规则 \\(\\{u,v\\}\\Longrightarrow w\\)。\n\n1. 对每个 \\(s,c\\in C\\)，加入 \\(\\{r,s\\}\\Longrightarrow c\\)。\n2. 对每个 \\(t\\in P\\setminus\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\) 和每个 \\(c\\in C\\)，加入 \\(\\{r,t\\}\\Longrightarrow c\\)。\n3. 对每个 \\(s\\in C\\) 和 \\(t\\in P\\)，若 \\(r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q)\\)，则加入 \\(\\{s,t\\}\\Longrightarrow r\\)。\n\n在 \\(P\\) 的所有包含 \\(a,b\\) 且满足全部规则的子集中，记最小者为 \\(H(a,b)\\)。证明广义仿射凸几何 \\((P,\\mathcal L)\\) 是原始的，当且仅当\n\\[\n\\forall a,b\\in P,\\qquad a\\ne b\\ \\Longrightarrow\\ H(a,b)=P.\n\\]",
+          "title": "广义仿射凸几何的原始性判据",
+          "value": "该判据从每对点出发递推蕴含规则以判定原始性。若递推所得集合小于整个基集，该集合就给出一个真可收缩子集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domenico Cantone",
+          "Jean-Paul Doignon",
+          "Alfio Giarlotta",
+          "Stephen Watson"
+        ],
+        "locator": "Section Six, item seven, second question, printed page twenty-eight of the first arXiv version",
+        "path": "README.md",
+        "prior_credit": "Cantone, Doignon, Giarlotta, and Watson posed the characterization question. The source credits Kashiwabara, Nakamura, and Okamoto for the affine representation. The present formalization specifies a criterion using minimal supports with the auxiliary set held fixed.",
+        "revision": "d84f2525d321a63615701ce44832fcd791c99aa2",
+        "sha256": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5"
+      },
+      "state": "preparing",
+      "target_digest": "8fcef399554812c4120bdf51a9922c22ba1d3caeae33bbee74afced882d4eec7"
+    }
+  }
 }
