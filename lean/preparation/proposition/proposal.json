@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(d\\) be any nonnegative integer. Let \\(P,Q\\subseteq\\mathbb R^d\\) be finite, with \\(P\\ne\\varnothing\\) and \\(P\\cap\\operatorname{conv}_{\\mathbb R}(Q)=\\varnothing\\). The auxiliary set \\(Q\\) may be empty.",
+      "id": "ambient-data",
+      "lean_fragment": "∀ (d : ℕ) (P Q : Set (Fin d → ℝ)),\n    P.Finite → Q.Finite → P.Nonempty → Disjoint P (convexHull ℝ Q) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family of closed sets is\n\\[\n\\mathcal L=\\{G\\subseteq P:P\\cap\\operatorname{conv}_{\\mathbb R}(G\\cup Q)=G\\}.\n\\]",
+      "id": "closed-set-family",
+      "lean_fragment": "let closedIn : Set V → Prop := fun G =>\n      P ∩ convexHull ℝ (G ∪ Q) = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a resolution the ground set is partitioned into nonempty fibers, each with its own convex geometry and indexed by a point of the base convex geometry. A subset is closed precisely when its projection to the base is closed, its intersection with each fiber is closed in that fiber, and it contains the whole fiber over each non-extreme point of its projection. Primitivity means that there is no resolution producing \\((P,\\mathcal L)\\) with at least two base points and at least one fiber of size at least two.",
+      "id": "resolution-and-primitivity",
+      "lean_fragment": "let shrinkable : Set V → Prop := fun S =>\n      S ⊆ P ∧ S ≠ P ∧ (∃ a ∈ S, ∃ b ∈ S, a ≠ b) ∧\n        (∀ G : Set V, closedIn G → G ∩ S ≠ S → closedIn (G \\ S)) ∧\n        (∀ G H : Set V, closedIn G → closedIn H → (G ∩ S).Nonempty →\n          closedIn (G \\ S) → closedIn ((G \\ S) ∪ (H ∩ S)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(r\\in P\\), call \\(C\\) a minimal support of \\(r\\) relative to \\(Q\\) if \\(C\\subseteq P\\setminus\\{r\\}\\), \\(r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\), and \\(r\\notin\\operatorname{conv}_{\\mathbb R}(D\\cup Q)\\) for every proper subset \\(D\\subsetneq C\\).",
+      "id": "minimal-support",
+      "lean_fragment": "let support : V → Set V → Prop := fun r C =>\n      r ∈ P ∧ C ⊆ P \\ {r} ∧ r ∈ convexHull ℝ (C ∪ Q) ∧\n        (∀ D : Set V, D ⊂ C → r ∉ convexHull ℝ (D ∪ Q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every \\(s,c\\in C\\), use \\(\\{r,s\\}\\Longrightarrow c\\).",
+      "id": "rule-one",
+      "lean_fragment": "(∀ (r s c : V) (C : Set V), support r C → r ∈ S → s ∈ C → s ∈ S →\n        c ∈ C → c ∈ S) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every \\(t\\in P\\setminus\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\) and every \\(c\\in C\\), use \\(\\{r,t\\}\\Longrightarrow c\\).",
+      "id": "rule-two",
+      "lean_fragment": "(∀ (r t c : V) (C : Set V), support r C → r ∈ S → t ∈ S →\n        t ∉ convexHull ℝ (C ∪ Q) → c ∈ C → c ∈ S) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every \\(s\\in C\\) and \\(t\\in P\\) with \\(r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q)\\), use \\(\\{s,t\\}\\Longrightarrow r\\).",
+      "id": "rule-three",
+      "lean_fragment": "(∀ (r s t : V) (C : Set V), support r C → s ∈ C → s ∈ S → t ∈ S →\n        r ∉ convexHull ℝ (((C \\ {s}) ∪ {t}) ∪ Q) → r ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(H(a,b)\\) for the least subset of \\(P\\) containing \\(a,b\\) that satisfies all these implications.",
+      "id": "least-pair-hull",
+      "lean_fragment": "let pairHull : V → V → Set V := fun a b =>\n      {x : V | ∀ S : Set V, S ⊆ P → a ∈ S → b ∈ S → respectsRules S → x ∈ S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the generalized affine convex geometry \\((P,\\mathcal L)\\) is primitive if and only if\n\\[\n\\forall a,b\\in P,\\qquad a\\ne b\\ \\Longrightarrow\\ H(a,b)=P.\n\\]",
+      "id": "primitivity-equivalence",
+      "lean_fragment": "(¬ (∃ S : Set V, shrinkable S)) ↔\n      ∀ a ∈ P, ∀ b ∈ P, a ≠ b → pairHull a b = P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d84f2525d321a63615701ce44832fcd791c99aa2",
+  "reading": {
+    "en": {
+      "contribution": "The proposed characterization forms implications from inclusion-minimal convex supports relative to the fixed auxiliary set. It tests whether every pair of distinct ground points generates the entire ground set under these implications.",
+      "credit": "Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta, and Stephen Watson posed the question. Kashiwabara, Nakamura, and Okamoto established the affine representation theorem. The paper authors also proved the closed-set characterization of shrinkable subsets. The present formalization specifies the pair-based criterion.",
+      "motivation": "A finite ground set with an auxiliary set can represent any finite convex geometry up to isomorphism. A test in terms of the given coordinates can decide when the geometry admits a nontrivial resolution.",
+      "statement": "For each \\(r\\in P\\), call \\(C\\) a minimal support of \\(r\\) relative to \\(Q\\) if \\(C\\subseteq P\\setminus\\{r\\}\\), \\(r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\), and \\(r\\notin\\operatorname{conv}_{\\mathbb R}(D\\cup Q)\\) for every proper subset \\(D\\subsetneq C\\).\n\nUse the following implications for every \\(r\\) and every such \\(C\\). A set \\(S\\subseteq P\\) satisfies \\(\\{u,v\\}\\Longrightarrow w\\) if containing both \\(u\\) and \\(v\\) forces it to contain \\(w\\).\n\n1. For every \\(s,c\\in C\\), use \\(\\{r,s\\}\\Longrightarrow c\\).\n2. For every \\(t\\in P\\setminus\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\) and every \\(c\\in C\\), use \\(\\{r,t\\}\\Longrightarrow c\\).\n3. For every \\(s\\in C\\) and \\(t\\in P\\) with \\(r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q)\\), use \\(\\{s,t\\}\\Longrightarrow r\\).\n\nWrite \\(H(a,b)\\) for the least subset of \\(P\\) containing \\(a,b\\) that satisfies all these implications. Prove that the generalized affine convex geometry \\((P,\\mathcal L)\\) is primitive if and only if\n\\[\n\\forall a,b\\in P,\\qquad a\\ne b\\ \\Longrightarrow\\ H(a,b)=P.\n\\]",
+      "title": "Primitivity in Generalized Affine Convex Geometries"
+    },
+    "zh": {
+      "contribution": "拟证明的判据固定辅助点集，从按包含关系极小的凸包支撑集构造蕴含规则，检验每对不同的基集点是否都能在这些规则下生成整个基集。",
+      "credit": "Domenico Cantone、Jean-Paul Doignon、Alfio Giarlotta 和 Stephen Watson提出这个问题。Kashiwabara、Nakamura 和 Okamoto 证明了仿射表示定理。原论文四位作者还证明了可收缩子集的闭集判据。点对判据由本次形式化明确提出。",
+      "motivation": "有限基集与辅助点集的构造在同构意义下可表示任意有限凸几何。用给定坐标写出的判据可以决定所得几何是否具有非平凡分解。",
+      "statement": "对每个 \\(r\\in P\\)，若 \\(C\\subseteq P\\setminus\\{r\\}\\)、\\(r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\)，且对每个真子集 \\(D\\subsetneq C\\) 都有 \\(r\\notin\\operatorname{conv}_{\\mathbb R}(D\\cup Q)\\)，则称 \\(C\\) 为 \\(r\\) 相对于 \\(Q\\) 的一个极小支撑集。\n\n对每个 \\(r\\) 及其每个这样的 \\(C\\)，加入以下蕴含规则。若 \\(S\\subseteq P\\) 只要同时含有 \\(u,v\\) 就必含 \\(w\\)，则称 \\(S\\) 满足规则 \\(\\{u,v\\}\\Longrightarrow w\\)。\n\n1. 对每个 \\(s,c\\in C\\)，加入 \\(\\{r,s\\}\\Longrightarrow c\\)。\n2. 对每个 \\(t\\in P\\setminus\\operatorname{conv}_{\\mathbb R}(C\\cup Q)\\) 和每个 \\(c\\in C\\)，加入 \\(\\{r,t\\}\\Longrightarrow c\\)。\n3. 对每个 \\(s\\in C\\) 和 \\(t\\in P\\)，若 \\(r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q)\\)，则加入 \\(\\{s,t\\}\\Longrightarrow r\\)。\n\n在 \\(P\\) 的所有包含 \\(a,b\\) 且满足全部规则的子集中，记最小者为 \\(H(a,b)\\)。证明广义仿射凸几何 \\((P,\\mathcal L)\\) 是原始的，当且仅当\n\\[\n\\forall a,b\\in P,\\qquad a\\ne b\\ \\Longrightarrow\\ H(a,b)=P.\n\\]",
+      "title": "广义仿射凸几何的原始性判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073424-E0D2-PrimitivityCriterionForGeneralizedAffineConvexGeometries",
+  "review_scope": {
+    "boundary_cases": "The auxiliary set may be empty. A zero-dimensional admissible geometry has a single ground point. Fewer than three ground points cannot admit a nontrivial resolution, and distinct seeds in a two-point ground set exhaust it.",
+    "correspondence": {
+      "conclusion": "The generalized affine convex geometry is primitive exactly when the least set closed under the three implications from every pair of distinct ground points equals the ground set.",
+      "correspondence": "The Lean closed-set predicate implements the paper’s family of closed sets. The shrinkability predicate implements the paper’s two closed-set tests. The three rule conjuncts and the intersection comprehension express the manuscript’s proposed criterion in both directions.",
+      "definitions": "The source specifies the family of closed sets using the real convex hull with a fixed auxiliary set. Its definition of primitivity and theorem on shrinkable sets identify the absence of a nontrivial fiber. The frozen text adds the precise minimal-support and least-rule-closure definitions.",
+      "hypotheses": "The two point sets are finite in one real coordinate space. The ground set is nonempty and disjoint from the real convex hull of the auxiliary set. The dimension is an arbitrary natural number and the auxiliary set may be empty.",
+      "reviewer": "site-review--To-i8E4VhLHXwnrXIFXmnd5RJIw_87wddi3zeligZk",
+      "scope": "The target covers the full domain of the second question in item seven. Problem Four dot Eight is the empty auxiliary set specialization. The first question in item seven tests an individual subset for shrinkability.",
+      "source_statement": "The four authors of Resolutions of Convex Geometries ask in Section Six, item seven, second question, on printed page twenty-eight of the first arXiv version, for a characterization of the pairs defining a primitive generalized affine convex geometry."
+    },
+    "dependencies": "The mathematical references are the representation in Section Six, item seven, and the resolution definition, closure lemma, and shrinkable-set theorem in Section Three. The target imports Mathlib and has no Trureturing proof dependency.",
+    "domains": "The points are real coordinate tuples in a common dimension. Ground subsets include candidate fibers, supports, and closure candidates. The two seeds are distinct ground points.",
+    "nonvacuity": "Three collinear ground points at zero, one, and two give both outcomes by changing the auxiliary set. The empty auxiliary set gives a primitive geometry. Using minus one as the sole auxiliary point makes the first two ground points shrinkable.",
+    "preparer": "site-publication-d84f2525d321a63615701ce44832fcd791c99aa2",
+    "reviewer": "site-review--To-i8E4VhLHXwnrXIFXmnd5RJIw_87wddi3zeligZk",
+    "source_sha256": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5",
+    "target_digest": "8fcef399554812c4120bdf51a9922c22ba1d3caeae33bbee74afced882d4eec7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Domenico Cantone",
+      "Jean-Paul Doignon",
+      "Alfio Giarlotta",
+      "Stephen Watson"
+    ],
+    "locator": "Section Six, item seven, second question, printed page twenty-eight of the first arXiv version",
+    "path": "README.md",
+    "prior_credit": "Cantone, Doignon, Giarlotta, and Watson posed the characterization question. The source credits Kashiwabara, Nakamura, and Okamoto for the affine representation. The present formalization specifies a criterion using minimal supports with the auxiliary set held fixed.",
+    "revision": "d84f2525d321a63615701ce44832fcd791c99aa2",
+    "sha256": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5"
+  },
+  "source_digest": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5",
+  "sources": {
+    "README.md": {
+      "sha256": "2f9e07d095fe4193f362bcfc60fadd9e52516427efe88347a2fbf0e426f51aa5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (P Q : Set (Fin d → ℝ)),\n    P.Finite → Q.Finite → P.Nonempty → Disjoint P (convexHull ℝ Q) →\n    let V := Fin d → ℝ\n    let closedIn : Set V → Prop := fun G =>\n      P ∩ convexHull ℝ (G ∪ Q) = G\n    let shrinkable : Set V → Prop := fun S =>\n      S ⊆ P ∧ S ≠ P ∧ (∃ a ∈ S, ∃ b ∈ S, a ≠ b) ∧\n        (∀ G : Set V, closedIn G → G ∩ S ≠ S → closedIn (G \\ S)) ∧\n        (∀ G H : Set V, closedIn G → closedIn H → (G ∩ S).Nonempty →\n          closedIn (G \\ S) → closedIn ((G \\ S) ∪ (H ∩ S)))\n    let support : V → Set V → Prop := fun r C =>\n      r ∈ P ∧ C ⊆ P \\ {r} ∧ r ∈ convexHull ℝ (C ∪ Q) ∧\n        (∀ D : Set V, D ⊂ C → r ∉ convexHull ℝ (D ∪ Q))\n    let respectsRules : Set V → Prop := fun S =>\n      (∀ (r s c : V) (C : Set V), support r C → r ∈ S → s ∈ C → s ∈ S →\n        c ∈ C → c ∈ S) ∧\n      (∀ (r t c : V) (C : Set V), support r C → r ∈ S → t ∈ S →\n        t ∉ convexHull ℝ (C ∪ Q) → c ∈ C → c ∈ S) ∧\n      (∀ (r s t : V) (C : Set V), support r C → s ∈ C → s ∈ S → t ∈ S →\n        r ∉ convexHull ℝ (((C \\ {s}) ∪ {t}) ∪ Q) → r ∈ S)\n    let pairHull : V → V → Set V := fun a b =>\n      {x : V | ∀ S : Set V, S ⊆ P → a ∈ S → b ∈ S → respectsRules S → x ∈ S}\n    (¬ (∃ S : Set V, shrinkable S)) ↔\n      ∀ a ∈ P, ∀ b ∈ P, a ≠ b → pairHull a b = P\n",
+    "state": "preparing",
+    "target_digest": "8fcef399554812c4120bdf51a9922c22ba1d3caeae33bbee74afced882d4eec7"
+  },
+  "target_id": "proposition"
+}
